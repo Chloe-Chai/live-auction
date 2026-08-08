@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>竞标后台</title>
+<style>
+body {
+    margin: 0;
+    padding: 30px;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+.container {
+    max-width: 600px;
+    margin: auto;
+}
+h1 {
+    text-align: center;
+}
+.card {
+    background: #222;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+input {
+    width: 100%;
+    padding: 15px;
+    font-size: 24px;
+    margin-top: 10px;
+    box-sizing: border-box;
+}
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+.price {
+    font-size: 50px;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🔨 现场竞标后台</h1>
+<div class="card">
+<h2>LOT 01</h2>
+<h2>🦞 澳洲龙虾</h2>
+<div class="price" id="price">
+RM 2,800
+</div>
+
+输入新的最高价：
+
+<input
+type=“number”
+id=“newPrice”
+placeholder=“例如 3000”
+
+<button onclick="updatePrice()">
+更新最高价
+</button>
+<button onclick="addPrice(100)">
++ RM100
+</button>
+<button onclick="addPrice(500)">
++ RM500
+</button>
+<button onclick="sold()">
+🔨 成交
+</button>
+<p id="status"></p>
+</div>
+</div>
+<script>
+let currentPrice = 2800;
+function updatePrice() {
+    let input = document.getElementById("newPrice");
+    let price = Number(input.value);
+    if (price > currentPrice) {
+        currentPrice = price;
+        document.getElementById("price").innerText =
+        "RM " + currentPrice.toLocaleString();
+        document.getElementById("status").innerText =
+        "✅ 最高价已更新";
+        input.value = "";
+    } else {
+        document.getElementById("status").innerText =
+        "⚠️ 新价格必须高于目前最高价";
+    }
+}
+function addPrice(amount) {
+    currentPrice += amount;
+    document.getElementById("price").innerText =
+    "RM " + currentPrice.toLocaleString();
+}
+function sold() {
+    document.getElementById("status").innerText =
+    "🔨 SOLD！成交价 RM " +
+    currentPrice.toLocaleString();
+}
+</script>
+</body>
+</html>
